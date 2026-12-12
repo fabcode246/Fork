@@ -69,6 +69,22 @@ wins over the file. Without any key the app still loads — the masthead says
 `no API key` and the POST routes answer `503` with the reason instead of making
 numbers up.
 
+## The skin
+
+Six branch hexes ring a lit centre. The centre is Jev's verdict — the branch, its
+percentage and confidence — and after you choose it becomes the branch you took,
+saying whether Jev agreed. Each ring cell carries the branch title, a ten-word
+detail, and `fit` / `jev`; the honey pooled at its foot is the fit share. Above
+the hive sit the two inputs and a small comb of weight hexes (click one, drag its
+slider); everything older than the live fork collapses to one history line.
+
+Palette: chocolate `#2A1A0E`, amber `#F4AE52`, ember `#D4621A`, cream `#FEF3E2`.
+The cursor is a bee over controls; four bees wander the page under
+`pointer-events: none`, pause on a hidden tab, stay off under
+`prefers-reduced-motion`, and switch off from the masthead. Under 760px the
+flower becomes a column with the verdict first, because a hexagon at phone width
+clips the very text it exists to show.
+
 ## Test
 
 ```bash

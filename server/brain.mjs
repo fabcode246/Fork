@@ -90,7 +90,7 @@ export function cleanOptions(raw, traitIds) {
       scores[id] = value === undefined ? 0.5 : round(clamp01(value), 2);
     }
     options.push({ id: `o${options.length + 1}`, title, detail, scores });
-    if (options.length === 4) break;
+    if (options.length === 6) break;
   }
   if (options.length < 2) throw new Error("the model returned fewer than two usable options");
   return options;
@@ -187,11 +187,11 @@ export function buildBranchPrompt({ profile, traits, context, prompt, lastChoice
       "",
       "TASK",
       "1. context — rewrite DECISIONS SO FAR so it still carries the essence after this fork. Max 90 words. Decisions, constraints, and what they ruled out only. No narrative, no praise.",
-      "2. options — exactly 4 concrete, mutually exclusive branches a person could actually take next from THIS fork. Not sub-steps of each other, not two versions of the same thing.",
+      "2. options — exactly 6 concrete, mutually exclusive branches a person could actually take next from THIS fork. Not sub-steps of each other, not two versions of the same thing.",
       "3. scores — for every preference id, 0..1 how well that branch serves it. 0.5 is neutral. Be discriminating: identical score vectors across branches make the maths useless.",
       "",
       `Score keys are exactly: ${scoreKeys}`,
-      "Titles max 10 words. Detail max 25 words saying what taking that branch actually means.",
+      "Titles max 5 words. Detail max 10 words saying what taking that branch actually means. Both sit inside a hexagon, so anything longer gets clipped.",
       "",
       'Reply exactly like: {"context":"...","options":[{"title":"...","detail":"...","scores":{"' +
         traits[0].id +
